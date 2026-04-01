@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* Cool gradient background */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card {
+            width: 350px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .input-box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px; /* Spacing between inputs */
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            border-color: #764ba2;
+        }
+
+        .mybtn {
+            width: 100%;
+            padding: 12px;
+            background-color: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .mybtn:hover {
+            background-color: #5a377d;
+        }
+
+        #display-text {
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Welcome Back!</h2>
+        <div class="input-box">
+            <input type="text" id="user" placeholder="Username">
+            <input type="password" id="pass" placeholder="Password">
+        </div>
+        <button class="mybtn" onclick="loginbtn()">Login</button>
+        <h3 id="display-text">Hello Guest</h3>
+    </div>
+
+    <script>
+        function loginbtn(){
+            var username = document.getElementById("user").value;
+            var password = document.getElementById("pass").value;
+            var display = document.getElementById("display-text");
+
+            if(username === "" || password === ""){
+                display.innerHTML = "Username or Password is empty";
+                display.style.color = "#e74c3c"; // Nicer red
+            }
+            else {
+                display.innerHTML = "Login Successful!";
+                display.style.color = "#27ae60"; // Nicer green
+            }
+        }
+    </script>
+</body>
+</html>
